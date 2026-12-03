@@ -1,20 +1,93 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="CATV Broadcast — independent projects and engineering concepts for professional cable television and digital broadcasting.">
-  <title>CATV Broadcast | Professional Cable TV Solutions</title>
-  <style>
-    :root{--bg:#07111f;--panel:#0d1b2c;--panel2:#102238;--line:#20364d;--text:#eef6ff;--muted:#9bb0c6;--cyan:#39d5e8;--blue:#438bff;--green:#4bd6a0;--amber:#f4bd58}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#12385a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Inter,Segoe UI,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{border-bottom:1px solid #ffffff14;background:#07111fdc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
-    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.mark{width:38px;height:38px;border:1px solid #39d5e880;border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-size:19px;background:#39d5e812}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;font-weight:600}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--cyan)}
-    
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="CATV Broadcast — independent projects and engineering concepts for professional cable television and digital broadcasting.">
+<title>CATV Broadcast | Professional Cable TV Solutions</title>
+
+<style>
+:root{
+  --bg:#07111f;
+  --panel:#0d1b2c;
+  --line:#20364d;
+  --text:#eef6ff;
+  --muted:#9bb0c6;
+  --cyan:#39d5e8;
+  --green:#4bd6a0;
+  --amber:#f4bd58;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 75% -10%,#12385a 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font:16px/1.6 Inter,Segoe UI,Arial,sans-serif;
+}
+
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+
+header{
+  border-bottom:1px solid #ffffff14;
+  background:#07111fdc;
+  backdrop-filter:blur(14px);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+nav{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.mark{
+  width:38px;
+  height:38px;
+  border:1px solid #39d5e880;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font-size:19px;
+  background:#39d5e812;
+}
+
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.18em;
+  font-weight:600;
+}
+
+.navlinks{
+  display:flex;
+  gap:25px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.navlinks a:hover{color:var(--cyan)}
+
 .hero{
-  background-attachment:fixed;
   padding:110px 45px 100px;
   display:block;
   min-height:480px;
@@ -29,133 +102,584 @@
   margin-top:25px;
   margin-bottom:25px;
 }
+
 .hero h1{max-width:680px}
 .hero .lead{max-width:620px;color:#d2e0ed}
 .hero .eyebrow{color:#55e5f5}
-    .visual{min-height:330px;border:1px solid #39d5e84a;border-radius:22px;background:linear-gradient(145deg,#102b43,#091522 70%);padding:26px;position:relative;overflow:hidden;box-shadow:0 25px 80px #0006}.visual:before,.visual:after{content:"";position:absolute;border:1px solid #39d5e833;border-radius:50%;width:310px;height:310px;right:-95px;top:-95px}.visual:after{width:210px;height:210px;right:-45px;top:-45px}.signal{position:relative;z-index:1;display:grid;gap:14px;margin-top:15px}.signalrow{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border:1px solid #ffffff16;background:#071522a8;border-radius:10px;font-size:13px}.signalrow b{color:var(--cyan);font-size:11px;letter-spacing:.1em}.bars{display:flex;gap:5px;align-items:end;height:40px}.bars i{display:block;width:7px;border-radius:3px;background:linear-gradient(var(--cyan),#438bff)}.bars i:nth-child(1){height:35%}.bars i:nth-child(2){height:65%}.bars i:nth-child(3){height:48%}.bars i:nth-child(4){height:90%}.bars i:nth-child(5){height:58%}.bars i:nth-child(6){height:78%}.bars i:nth-child(7){height:42%}
-    section{padding:74px 0}.sectionhead{max-width:700px;margin-bottom:32px}.sectionhead h2{font-size:clamp(29px,4vw,42px);line-height:1.15;margin:10px 0}.sectionhead p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:linear-gradient(145deg,var(--panel),#0a1726);border:1px solid var(--line);border-radius:16px;padding:25px;min-height:245px;transition:.2s}.card:hover{border-color:#39d5e88a;transform:translateY(-3px)}.cardtop{display:flex;align-items:center;justify-content:space-between;gap:12px}.num{font-size:12px;color:#6e8aa7;letter-spacing:.14em}.status{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:30px;background:#4bd6a018;color:var(--green);border:1px solid #4bd6a044}.status.dev{color:var(--amber);background:#f4bd5818;border-color:#f4bd5844}.status.idea{color:#9cb7ff;background:#789cff18;border-color:#789cff44}.icon{width:48px;height:48px;border-radius:13px;background:#39d5e814;border:1px solid #39d5e83d;color:var(--cyan);display:grid;place-items:center;font-size:22px;margin:22px 0 14px}.card h3{margin:0 0 8px;font-size:22px}.card p{margin:0;color:var(--muted);font-size:14px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tags span{font-size:11px;color:#b5c8dc;border:1px solid #ffffff1a;border-radius:6px;padding:4px 8px}
-    .topic-tags{gap:10px}.topic-tags span{font-size:13px;padding:8px 12px;border-color:#39d5e83d;background:#39d5e80b;color:#c9e8f4}.visitorbox{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:28px;border:1px solid #39d5e84a;border-radius:16px;background:linear-gradient(120deg,#102b43,#0a1726)}.visitorbox h2{margin:8px 0;font-size:28px}.visitorbox p{margin:0;color:var(--muted)}.counter{min-width:150px;text-align:center;border-left:1px solid var(--line);padding-left:28px}.counter strong{display:block;color:var(--cyan);font-size:42px;line-height:1.1}.counter span{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:800}.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}.aboutbox{background:linear-gradient(145deg,#10304a,#0c1a2a);border:1px solid #39d5e833;border-radius:16px;padding:27px}.aboutbox strong{font-size:30px;color:var(--cyan);display:block}.about p{color:var(--muted)}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.principle{border-top:1px solid var(--line);padding-top:13px}.principle b{display:block;font-size:14px}.principle span{color:var(--muted);font-size:12px}
-    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    @media(max-width:760px){.visitorbox{align-items:flex-start;flex-direction:column}.counter{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;text-align:left}.navlinks{display:none}.hero{grid-template-columns:1fr;padding:75px 0 55px;gap:35px}.visual{min-height:280px}.grid,.about{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.wrap{width:min(100% - 30px,1120px)}section{padding:55px 0}}
-    .gallery{
+
+.eyebrow{
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.08;
+  margin:18px 0;
+}
+
+h1 span{color:var(--cyan)}
+
+.lead{
+  font-size:18px;
+  color:var(--muted);
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.btn{
+  display:inline-block;
+  padding:12px 19px;
+  border:1px solid #39d5e866;
+  border-radius:9px;
+  font-weight:700;
+}
+
+.btn.primary{
+  background:var(--cyan);
+  color:#07111f;
+  border-color:var(--cyan);
+}
+
+.btn:hover{filter:brightness(1.12)}
+
+section{padding:74px 0}
+
+.sectionhead{
+  max-width:700px;
+  margin-bottom:32px;
+}
+
+.sectionhead h2{
+  font-size:clamp(29px,4vw,42px);
+  line-height:1.15;
+  margin:10px 0;
+}
+
+.sectionhead p{color:var(--muted);margin:0}
+
+.grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:20px;
+  gap:18px;
 }
-.gallery img{
-  width:100%;
-  height:130px;
-  object-fit:contain;
-  object-position:center;
-  background:#071522;
-  border:1px solid #ffffff20;
-  border-radius:8px;
-  cursor:pointer;
-  transition:transform .2s;
+
+.card{
+  background:linear-gradient(145deg,var(--panel),#0a1726);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:25px;
+  min-height:245px;
+  transition:.2s;
 }
-.gallery img:hover{
-  transform:scale(1.04);
-} 
-    .gallery-popup{
+
+.card:hover{
+  border-color:#39d5e88a;
+  transform:translateY(-3px);
+}
+
+.cardtop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.num{
+  font-size:12px;
+  color:#6e8aa7;
+  letter-spacing:.14em;
+}
+
+.status{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 9px;
+  border-radius:30px;
+  background:#4bd6a018;
+  color:var(--green);
+  border:1px solid #4bd6a044;
+}
+
+.status.dev{
+  color:var(--amber);
+  background:#f4bd5818;
+  border-color:#f4bd5844;
+}
+
+.status.idea{
+  color:#9cb7ff;
+  background:#789cff18;
+  border-color:#789cff44;
+}
+
+.icon{
+  width:48px;
+  height:48px;
+  border-radius:13px;
+  background:#39d5e814;
+  border:1px solid #39d5e83d;
+  color:var(--cyan);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  margin:22px 0 14px;
+}
+
+.card h3{margin:0 0 8px;font-size:22px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+.tags{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.tags span{
+  font-size:11px;
+  color:#b5c8dc;
+  border:1px solid #ffffff1a;
+  border-radius:6px;
+  padding:4px 8px;
+}
+
+.topic-tags{gap:10px}
+
+.topic-tags span{
+  font-size:13px;
+  padding:8px 12px;
+  border-color:#39d5e83d;
+  background:#39d5e80b;
+  color:#c9e8f4;
+}
+
+.visitorbox{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  padding:28px;
+  border:1px solid #39d5e84a;
+  border-radius:16px;
+  background:linear-gradient(120deg,#102b43,#0a1726);
+}
+
+.visitorbox h2{margin:8px 0;font-size:28px}
+.visitorbox p{margin:0;color:var(--muted)}
+
+.counter{
+  min-width:150px;
+  text-align:center;
+  border-left:1px solid var(--line);
+  padding-left:28px;
+}
+
+.counter strong{
+  display:block;
+  color:var(--cyan);
+  font-size:42px;
+  line-height:1.1;
+}
+
+.counter span{
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--muted);
+  font-weight:800;
+}
+
+.about{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:50px;
+  align-items:start;
+}
+
+.aboutbox{
+  background:linear-gradient(145deg,#10304a,#0c1a2a);
+  border:1px solid #39d5e833;
+  border-radius:16px;
+  padding:27px;
+}
+
+.aboutbox strong{
+  font-size:30px;
+  color:var(--cyan);
+  display:block;
+}
+
+.about p{color:var(--muted)}
+
+.principles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:28px;
+}
+
+.principle{
+  border-top:1px solid var(--line);
+  padding-top:13px;
+}
+
+.principle b{display:block;font-size:14px}
+.principle span{color:var(--muted);font-size:12px}
+
+footer{
+  border-top:1px solid #ffffff14;
+  padding:28px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.foot{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* Gallery popup */
+
+.gallery-popup{
   display:none;
   position:fixed;
   inset:0;
   z-index:1000;
-  background:rgba(0,0,0,.94);
+  background:rgba(0,0,0,.95);
   align-items:center;
   justify-content:center;
-  gap:20px;
 }
+
 .gallery-popup img{
-  max-width:80%;
-  max-height:80vh;
+  max-width:82%;
+  max-height:82vh;
+  width:auto;
+  height:auto;
   object-fit:contain;
 }
+
 .gallery-popup button{
   background:#102b43;
   color:white;
-  border:1px solid #39d5e8;
+  border:1px solid var(--cyan);
   border-radius:8px;
   padding:12px 17px;
   font-size:22px;
   cursor:pointer;
 }
+
+.gallery-popup button:hover{background:#174366}
+
 .gallery-close{
   position:absolute;
   top:20px;
   right:25px;
 }
+
+.gallery-prev{
+  position:absolute;
+  left:20px;
+}
+
+.gallery-next{
+  position:absolute;
+  right:20px;
+}
+
 .gallery-counter{
   position:absolute;
   bottom:20px;
   color:white;
+  font-size:14px;
 }
-  </style>
+
+@media(max-width:760px){
+  .visitorbox{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .counter{
+    border-left:0;
+    border-top:1px solid var(--line);
+    padding:18px 0 0;
+    text-align:left;
+  }
+
+  .navlinks{display:none}
+
+  .hero{
+    padding:75px 22px 55px;
+    min-height:420px;
+    background-size:auto 100%;
+  }
+
+  .grid,.about{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}
+  .wrap{width:min(100% - 30px,1120px)}
+  section{padding:55px 0}
+
+  .gallery-popup img{
+    max-width:75%;
+    max-height:70vh;
+  }
+
+  .gallery-popup button{
+    padding:9px 12px;
+    font-size:18px;
+  }
+
+  .gallery-prev{left:8px}
+  .gallery-next{right:8px}
+}
+</style>
 </head>
+
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="#top"><span class="mark">⌁</span><span>CATV BROADCAST<small>PROFESSIONAL CABLE TV SOLUTIONS</small></span></a>
-  <div class="navlinks"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-</nav></div></header>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">
+        <span class="mark">⌁</span>
+        <span>CATV BROADCAST
+          <small>PROFESSIONAL CABLE TV SOLUTIONS</small>
+        </span>
+      </a>
+      <div class="navlinks">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
 <main id="top">
+
   <div class="wrap hero">
     <div>
       <div class="eyebrow">Broadcast technology · CATV · DVB · IPTV</div>
       <h1>Engineering the future of <span>TV broadcast.</span></h1>
       <p class="lead">Independent software projects and technical concepts for digital television, cable networks and professional broadcast workflows.</p>
-      <div class="actions"><a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">&nbsp;↗</span></a><a class="btn" href="#about">About the work</a></div>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore projects ↗</a>
+        <a class="btn" href="#about">About the work</a>
+      </div>
     </div>
-  </div> 
-  <section id="projects"><div class="wrap">
-    <div class="sectionhead"><div class="eyebrow">Selected work</div><h2>Projects & solutions</h2><p>A collection of developed applications, broadcast tools and concepts for cable television infrastructure.</p></div>
-    <div class="grid">
-      <article class="card">
-  <div class="cardtop">
-    <span class="num">PROJECT 01</span>
-    <span class="status">Developed</span>
   </div>
-  <div class="icon">◉</div>
-  <h3>Astra-panel</h3>
-  <p>Professional DVB receiver and management interface for receiving and working with digital television services.</p>
-  <div class="tags">
-    <span>DVB</span><span>Receiver</span><span>Monitoring</span>
-  </div>
-</article>
-      <article class="card"><div class="cardtop"><span class="num">PROJECT 02</span><span class="status">Developed</span></div><div class="icon">▤</div><h3>INFO Channel Generator</h3><p>Automated information channel with RSS news, weather, radio, advertising tickers and direct UDP output.</p><div class="tags"><span>RSS</span><span>Weather</span><span>UDP</span><span>Broadcast graphics</span></div></article>
-      <article class="card"><div class="cardtop"><span class="num">PROJECT 03</span><span class="status">Developed</span></div><div class="icon">⇄</div><h3>SPTS to MPTS Converter</h3><p>A transport-stream processing application concept for combining multiple single-program streams into a multi-program transport stream.</p><div class="tags"><span>MPEG-TS</span><span>SPTS</span><span>MPTS</span></div></article>
-      <article class="card"><div class="cardtop"><span class="num">PROJECT 04</span><span class="status dev">In development</span></div><div class="icon">▦</div><h3>DVB-C Broadcast</h3><p>A project in progress focused on digital cable television broadcasting and distribution.</p><div class="tags"><span>DVB-C</span><span>QAM</span><span>CATV</span></div></article>
-      <article class="card"><div class="cardtop"><span class="num">PROJECT 05</span><span class="status idea">Concept</span></div><div class="icon">✧</div><h3>Future Projects</h3><p>New ideas, experiments and planned tools for broadcast engineering and cable TV technology.</p><div class="tags"><span>Research</span><span>Ideas</span><span>Development</span></div></article>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sectionhead">
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects & solutions</h2>
+        <p>A collection of developed applications, broadcast tools and concepts for cable television infrastructure.</p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card" onclick="openGallery()" style="cursor:pointer">
+          <div class="cardtop">
+            <span class="num">PROJECT 01</span>
+            <span class="status">Developed</span>
+          </div>
+          <div class="icon">◉</div>
+          <h3>Astra-panel</h3>
+          <p>Professional DVB receiver and management interface for receiving and working with digital television services.</p>
+          <div class="tags">
+            <span>DVB</span>
+            <span>Receiver</span>
+            <span>Monitoring</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cardtop">
+            <span class="num">PROJECT 02</span>
+            <span class="status">Developed</span>
+          </div>
+          <div class="icon">▤</div>
+          <h3>INFO Channel Generator</h3>
+          <p>Automated information channel with RSS news, weather, radio, advertising tickers and direct UDP output.</p>
+          <div class="tags">
+            <span>RSS</span>
+            <span>Weather</span>
+            <span>UDP</span>
+            <span>Broadcast graphics</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cardtop">
+            <span class="num">PROJECT 03</span>
+            <span class="status">Developed</span>
+          </div>
+          <div class="icon">⇄</div>
+          <h3>SPTS to MPTS Converter</h3>
+          <p>A transport-stream processing application concept for combining multiple single-program streams into a multi-program transport stream.</p>
+          <div class="tags">
+            <span>MPEG-TS</span>
+            <span>SPTS</span>
+            <span>MPTS</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cardtop">
+            <span class="num">PROJECT 04</span>
+            <span class="status dev">In development</span>
+          </div>
+          <div class="icon">▦</div>
+          <h3>DVB-C Broadcast</h3>
+          <p>A project in progress focused on digital cable television broadcasting and distribution.</p>
+          <div class="tags">
+            <span>DVB-C</span>
+            <span>QAM</span>
+            <span>CATV</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cardtop">
+            <span class="num">PROJECT 05</span>
+            <span class="status idea">Concept</span>
+          </div>
+          <div class="icon">✧</div>
+          <h3>Future Projects</h3>
+          <p>New ideas, experiments and planned tools for broadcast engineering and cable TV technology.</p>
+          <div class="tags">
+            <span>Research</span>
+            <span>Ideas</span>
+            <span>Development</span>
+          </div>
+        </article>
+
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section id="about"><div class="wrap about">
-    <div class="aboutbox"><div class="eyebrow">CATV Broadcast</div><strong>From signal to screen.</strong><p>Practical engineering, software development and ideas for reliable digital television distribution.</p></div>
-    <div><div class="eyebrow">About</div><h2 style="font-size:34px;line-height:1.2;margin:10px 0 14px">Focused on the technology behind television.</h2><p>This portfolio presents independent projects related to DVB reception, transport stream processing, information-channel automation and digital cable broadcasting.</p><div class="principles"><div class="principle"><b>Practical solutions</b><span>Built around real broadcast workflows.</span></div><div class="principle"><b>Open development</b><span>Projects evolve through testing and iteration.</span></div><div class="principle"><b>Future focused</b><span>New concepts for CATV and IPTV.</span></div></div></div>
-  </div></section>
+  <section id="about">
+    <div class="wrap about">
+      <div class="aboutbox">
+        <div class="eyebrow">CATV Broadcast</div>
+        <strong>From signal to screen.</strong>
+        <p>Practical engineering, software development and ideas for reliable digital television distribution.</p>
+      </div>
 
-  <section id="topics"><div class="wrap">
-    <div class="sectionhead"><div class="eyebrow">Broadcast topics</div><h2>CATV across the region</h2><p>Topics and technologies connected with our projects and the cable television community.</p></div>
-    <div class="tags topic-tags">
-      <span>CATV</span><span>Cable TV</span><span>Kablovska televizija</span><span>Macedonia</span><span>Bulgaria</span><span>Serbia</span><span>Albania</span><span>DVB</span><span>DVB-C</span><span>DVB-S/S2</span><span>DVB-T/T2</span><span>DTV</span><span>IPTV</span><span>Digital Broadcasting</span><span>MPEG-TS</span><span>SPTS / MPTS</span><span>Multicast</span><span>Broadcast Engineering</span>
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 style="font-size:34px;line-height:1.2;margin:10px 0 14px">Focused on the technology behind television.</h2>
+        <p>This portfolio presents independent projects related to DVB reception, transport stream processing, information-channel automation and digital cable broadcasting.</p>
+
+        <div class="principles">
+          <div class="principle">
+            <b>Practical solutions</b>
+            <span>Built around real broadcast workflows.</span>
+          </div>
+          <div class="principle">
+            <b>Open development</b>
+            <span>Projects evolve through testing and iteration.</span>
+          </div>
+          <div class="principle">
+            <b>Future focused</b>
+            <span>New concepts for CATV and IPTV.</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div></section>
-  <section id="visitors"><div class="wrap">
-    <div class="visitorbox"><div><div class="eyebrow">Website statistics</div><h2>Growing broadcast community</h2><p>Visitor analytics will be available in the Cloudflare dashboard.</p></div><div class="counter"><strong>↗</strong><span>LIVE ANALYTICS</span></div></div>
-  </div></section>
+  </section>
 
-  <section id="contact"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Get in touch</div><h2>Discuss a project.</h2><p>For project information, technical questions or collaboration, get in touch.</p></div><a class="btn primary" href="mailto:info@catvbroadcast.example">Contact</a><p style="font-size:12px;color:var(--muted);margin-top:10px">Contact email will be added when a public address is selected.</p></div></section>
+  <section id="topics">
+    <div class="wrap">
+      <div class="sectionhead">
+        <div class="eyebrow">Broadcast topics</div>
+        <h2>CATV across the region</h2>
+        <p>Topics and technologies connected with our projects and the cable television community.</p>
+      </div>
+
+      <div class="tags topic-tags">
+        <span>CATV</span>
+        <span>Cable TV</span>
+        <span>Kablovska televizija</span>
+        <span>Macedonia</span>
+        <span>Bulgaria</span>
+        <span>Serbia</span>
+        <span>Albania</span>
+        <span>DVB</span>
+        <span>DVB-C</span>
+        <span>DVB-S/S2</span>
+        <span>DVB-T/T2</span>
+        <span>DTV</span>
+        <span>IPTV</span>
+        <span>Digital Broadcasting</span>
+        <span>MPEG-TS</span>
+        <span>SPTS / MPTS</span>
+        <span>Multicast</span>
+        <span>Broadcast Engineering</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="visitors">
+    <div class="wrap">
+      <div class="visitorbox">
+        <div>
+          <div class="eyebrow">Website statistics</div>
+          <h2>Growing broadcast community</h2>
+          <p>Visitor analytics will be available in the Cloudflare dashboard.</p>
+        </div>
+        <div class="counter">
+          <strong>↗</strong>
+          <span>LIVE ANALYTICS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sectionhead">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Discuss a project.</h2>
+        <p>For project information, technical questions or collaboration, get in touch.</p>
+      </div>
+      <a class="btn primary" href="mailto:info@catvbroadcast.example">Contact</a>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">Contact email will be added when a public address is selected.</p>
+    </div>
+  </section>
+
 </main>
-<footer><div class="wrap foot"><span>© <span id="year">2026</span> CATV Broadcast</span><span>Professional Cable TV Solutions</span></div></footer>
-  <div id="galleryPopup" class="gallery-popup">
-  <button class="gallery-close" onclick="closeGallery()">×</button>
-  <button class="gallery-prev" onclick="changeImage(-1)">❮</button>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> CATV Broadcast</span>
+    <span>Professional Cable TV Solutions</span>
+  </div>
+</footer>
+
+<!-- Astra-panel image gallery -->
+<div id="galleryPopup" class="gallery-popup">
+  <button class="gallery-close" onclick="closeGallery()" aria-label="Close gallery">×</button>
+  <button class="gallery-prev" onclick="changeImage(-1)" aria-label="Previous image">❮</button>
   <img id="galleryMainImage" src="" alt="Astra-panel screenshot">
-  <button class="gallery-next" onclick="changeImage(1)">❯</button>
+  <button class="gallery-next" onclick="changeImage(1)" aria-label="Next image">❯</button>
   <div id="galleryCounter" class="gallery-counter"></div>
 </div>
-</body>
-  <script>
+
+<script>
 const galleryImages = [
   "assets/astra/a1.jpg",
   "assets/astra/a2.jpg",
@@ -187,6 +711,16 @@ function showGalleryImage() {
   document.getElementById("galleryCounter").textContent =
     (currentImage + 1) + " / " + galleryImages.length;
 }
+
+document.addEventListener("keydown", function(event) {
+  const popup = document.getElementById("galleryPopup");
+  if (popup.style.display !== "flex") return;
+
+  if (event.key === "Escape") closeGallery();
+  if (event.key === "ArrowRight") changeImage(1);
+  if (event.key === "ArrowLeft") changeImage(-1);
+});
 </script>
-</div>
+
+</body>
 </html>
