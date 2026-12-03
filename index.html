@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07111f">
 <meta name="description" content="CATV Broadcast — independent projects and engineering concepts for professional cable television and digital broadcasting.">
+<meta property="og:title" content="CATV Broadcast | Professional Cable TV Solutions">
+<meta property="og:description" content="Independent software projects and technical concepts for CATV, DVB, IPTV and digital broadcasting.">
+<meta property="og:type" content="website">
 <title>CATV Broadcast | Professional Cable TV Solutions</title>
 
 <style>
@@ -21,7 +24,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 body{
   margin:0;
@@ -184,6 +187,12 @@ section{padding:74px 0}
 .card:hover{
   border-color:#39d5e88a;
   transform:translateY(-3px);
+}
+
+.card[role="button"]{cursor:pointer}
+.card:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
 }
 
 .cardtop{
@@ -350,7 +359,7 @@ footer{
   flex-wrap:wrap;
 }
 
-/* Gallery popup */
+/* Shared image gallery */
 
 .gallery-popup{
   display:none;
@@ -360,14 +369,17 @@ footer{
   background:rgba(0,0,0,.95);
   align-items:center;
   justify-content:center;
+  padding:65px 70px;
 }
 
 .gallery-popup img{
-  max-width:82%;
+  display:block;
+  max-width:100%;
   max-height:82vh;
   width:auto;
   height:auto;
   object-fit:contain;
+  margin:auto;
 }
 
 .gallery-popup button{
@@ -391,11 +403,15 @@ footer{
 .gallery-prev{
   position:absolute;
   left:20px;
+  top:50%;
+  transform:translateY(-50%);
 }
 
 .gallery-next{
   position:absolute;
   right:20px;
+  top:50%;
+  transform:translateY(-50%);
 }
 
 .gallery-counter{
@@ -424,6 +440,7 @@ footer{
     padding:75px 22px 55px;
     min-height:420px;
     background-size:auto 100%;
+    background-attachment:scroll;
   }
 
   .grid,.about{grid-template-columns:1fr}
@@ -431,8 +448,10 @@ footer{
   .wrap{width:min(100% - 30px,1120px)}
   section{padding:55px 0}
 
+  .gallery-popup{padding:65px 45px}
+
   .gallery-popup img{
-    max-width:75%;
+    max-width:100%;
     max-height:70vh;
   }
 
@@ -441,8 +460,16 @@ footer{
     font-size:18px;
   }
 
-  .gallery-prev{left:8px}
-  .gallery-next{right:8px}
+  .gallery-prev{left:7px}
+  .gallery-next{right:7px}
+  .gallery-close{right:12px;top:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -491,7 +518,10 @@ footer{
 
       <div class="grid">
 
-        <article class="card" onclick="openGallery()" style="cursor:pointer">
+        <article class="card" role="button" tabindex="0"
+          aria-label="Open Astra-panel image gallery"
+          onclick="openGallery('astra')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGallery('astra')}">
           <div class="cardtop">
             <span class="num">PROJECT 01</span>
             <span class="status">Developed</span>
@@ -506,7 +536,10 @@ footer{
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" role="button" tabindex="0"
+          aria-label="Open INFO Channel Generator image gallery"
+          onclick="openGallery('info')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGallery('info')}">
           <div class="cardtop">
             <span class="num">PROJECT 02</span>
             <span class="status">Developed</span>
@@ -522,7 +555,10 @@ footer{
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" role="button" tabindex="0"
+          aria-label="Open SPTS to MPTS Converter image gallery"
+          onclick="openGallery('spts')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGallery('spts')}">
           <div class="cardtop">
             <span class="num">PROJECT 03</span>
             <span class="status">Developed</span>
@@ -656,7 +692,6 @@ footer{
         <h2>Discuss a project.</h2>
         <p>For project information, technical questions or collaboration, get in touch.</p>
       </div>
-      <a class="btn primary" href="mailto:info@catvbroadcast.example">Contact</a>
       <p style="font-size:12px;color:var(--muted);margin-top:10px">Contact email will be added when a public address is selected.</p>
     </div>
   </section>
@@ -665,55 +700,92 @@ footer{
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year">2026</span> CATV Broadcast</span>
+    <span>© 2027 CATV Broadcast</span>
     <span>Professional Cable TV Solutions</span>
   </div>
 </footer>
 
-<!-- Astra-panel image gallery -->
-<div id="galleryPopup" class="gallery-popup">
+<!-- Shared project image gallery -->
+<div id="galleryPopup" class="gallery-popup"
+     role="dialog" aria-modal="true" aria-label="Project image gallery"
+     onclick="if(event.target===this)closeGallery()">
+
   <button class="gallery-close" onclick="closeGallery()" aria-label="Close gallery">×</button>
   <button class="gallery-prev" onclick="changeImage(-1)" aria-label="Previous image">❮</button>
-  <img id="galleryMainImage" src="" alt="Astra-panel screenshot">
+
+  <img id="galleryMainImage" src="" alt="Project screenshot">
+
   <button class="gallery-next" onclick="changeImage(1)" aria-label="Next image">❯</button>
   <div id="galleryCounter" class="gallery-counter"></div>
 </div>
 
 <script>
-const galleryImages = [
-  "assets/astra/a1.jpg",
-  "assets/astra/a2.jpg",
-  "assets/astra/a3.jpg",
-  "assets/astra/a4.jpg",
-  "assets/astra/a5.jpg",
-  "assets/astra/a6.jpg"
-];
+const galleries = {
+  astra: [
+    "assets/astra/a1.jpg",
+    "assets/astra/a2.jpg",
+    "assets/astra/a3.jpg",
+    "assets/astra/a4.jpg",
+    "assets/astra/a5.jpg",
+    "assets/astra/a6.jpg"
+  ],
 
+  info: [
+    "assets/info/i1.jpg",
+    "assets/info/i2.jpg",
+    "assets/info/i3.jpg",
+    "assets/info/i4.jpg",
+    "assets/info/i5.jpg"
+  ],
+
+  spts: [
+    "assets/spts-mpts/m1.jpg",
+    "assets/spts-mpts/m2.jpg",
+    "assets/spts-mpts/m3.jpg"
+  ]
+};
+
+let currentGallery = [];
 let currentImage = 0;
 
-function openGallery() {
+function openGallery(project) {
+  if (!galleries[project]) return;
+
+  currentGallery = galleries[project];
   currentImage = 0;
+
   showGalleryImage();
+
   document.getElementById("galleryPopup").style.display = "flex";
+  document.body.style.overflow = "hidden";
 }
 
 function closeGallery() {
   document.getElementById("galleryPopup").style.display = "none";
+  document.body.style.overflow = "";
 }
 
 function changeImage(direction) {
-  currentImage = (currentImage + direction + galleryImages.length) % galleryImages.length;
+  if (!currentGallery.length) return;
+
+  currentImage =
+    (currentImage + direction + currentGallery.length) % currentGallery.length;
+
   showGalleryImage();
 }
 
 function showGalleryImage() {
-  document.getElementById("galleryMainImage").src = galleryImages[currentImage];
-  document.getElementById("galleryCounter").textContent =
-    (currentImage + 1) + " / " + galleryImages.length;
+  const image = document.getElementById("galleryMainImage");
+  const counter = document.getElementById("galleryCounter");
+
+  image.src = currentGallery[currentImage];
+  counter.textContent =
+    (currentImage + 1) + " / " + currentGallery.length;
 }
 
 document.addEventListener("keydown", function(event) {
   const popup = document.getElementById("galleryPopup");
+
   if (popup.style.display !== "flex") return;
 
   if (event.key === "Escape") closeGallery();
