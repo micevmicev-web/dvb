@@ -57,6 +57,40 @@
 .gallery img:hover{
   transform:scale(1.04);
 } 
+    .gallery-popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.94);
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+}
+.gallery-popup img{
+  max-width:80%;
+  max-height:80vh;
+  object-fit:contain;
+}
+.gallery-popup button{
+  background:#102b43;
+  color:white;
+  border:1px solid #39d5e8;
+  border-radius:8px;
+  padding:12px 17px;
+  font-size:22px;
+  cursor:pointer;
+}
+.gallery-close{
+  position:absolute;
+  top:20px;
+  right:25px;
+}
+.gallery-counter{
+  position:absolute;
+  bottom:20px;
+  color:white;
+}
   </style>
 </head>
 <body>
@@ -87,14 +121,6 @@
   <div class="tags">
     <span>DVB</span><span>Receiver</span><span>Monitoring</span>
   </div>
-  <div class="gallery">
-    <img src="assets/astra/a1.jpg" alt="Astra-panel">
-    <img src="assets/astra/a2.jpg" alt="Astra-panel">
-    <img src="assets/astra/a3.jpg" alt="Astra-panel">
-    <img src="assets/astra/a4.jpg" alt="Astra-panel">
-    <img src="assets/astra/a5.jpg" alt="Astra-panel">
-    <img src="assets/astra/a6.jpg" alt="Astra-panel">
-  </div>
 </article>
       <article class="card"><div class="cardtop"><span class="num">PROJECT 02</span><span class="status">Developed</span></div><div class="icon">▤</div><h3>INFO Channel Generator</h3><p>Automated information channel with RSS news, weather, radio, advertising tickers and direct UDP output.</p><div class="tags"><span>RSS</span><span>Weather</span><span>UDP</span><span>Broadcast graphics</span></div></article>
       <article class="card"><div class="cardtop"><span class="num">PROJECT 03</span><span class="status">Developed</span></div><div class="icon">⇄</div><h3>SPTS to MPTS Converter</h3><p>A transport-stream processing application concept for combining multiple single-program streams into a multi-program transport stream.</p><div class="tags"><span>MPEG-TS</span><span>SPTS</span><span>MPTS</span></div></article>
@@ -121,5 +147,46 @@
   <section id="contact"><div class="wrap"><div class="sectionhead"><div class="eyebrow">Get in touch</div><h2>Discuss a project.</h2><p>For project information, technical questions or collaboration, get in touch.</p></div><a class="btn primary" href="mailto:info@catvbroadcast.example">Contact</a><p style="font-size:12px;color:var(--muted);margin-top:10px">Contact email will be added when a public address is selected.</p></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year">2026</span> CATV Broadcast</span><span>Professional Cable TV Solutions</span></div></footer>
+  <div id="galleryPopup" class="gallery-popup">
+  <button class="gallery-close" onclick="closeGallery()">×</button>
+  <button class="gallery-prev" onclick="changeImage(-1)">❮</button>
+  <img id="galleryMainImage" src="" alt="Astra-panel screenshot">
+  <button class="gallery-next" onclick="changeImage(1)">❯</button>
+  <div id="galleryCounter" class="gallery-counter"></div>
+</div>
 </body>
+  <script>
+const galleryImages = [
+  "assets/astra/a1.jpg",
+  "assets/astra/a2.jpg",
+  "assets/astra/a3.jpg",
+  "assets/astra/a4.jpg",
+  "assets/astra/a5.jpg",
+  "assets/astra/a6.jpg"
+];
+
+let currentImage = 0;
+
+function openGallery() {
+  currentImage = 0;
+  showGalleryImage();
+  document.getElementById("galleryPopup").style.display = "flex";
+}
+
+function closeGallery() {
+  document.getElementById("galleryPopup").style.display = "none";
+}
+
+function changeImage(direction) {
+  currentImage = (currentImage + direction + galleryImages.length) % galleryImages.length;
+  showGalleryImage();
+}
+
+function showGalleryImage() {
+  document.getElementById("galleryMainImage").src = galleryImages[currentImage];
+  document.getElementById("galleryCounter").textContent =
+    (currentImage + 1) + " / " + galleryImages.length;
+}
+</script>
+</div>
 </html>
