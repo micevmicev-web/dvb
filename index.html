@@ -595,20 +595,25 @@ footer{
           </div>
         </article>
 
-        <article class="card">
-          <div class="cardtop">
-            <span class="num">PROJECT 04</span>
-            <span class="status dev">In development</span>
-          </div>
-          <div class="icon">▦</div>
-          <h3>DVB-C Broadcast</h3>
-          <p>A project in progress focused on digital cable television broadcasting and distribution.</p>
-          <div class="tags">
-            <span>DVB-C</span>
-            <span>QAM</span>
-            <span>CATV</span>
-          </div>
-        </article>
+      <article class="card" role="button" tabindex="0"
+        aria-label="Open DVB-C Broadcast image gallery"
+        onclick="openGallery('dvbc')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGallery('dvbc')}">
+
+        <div class="cardtop">
+          <span class="num">PROJECT 04</span>
+          <span class="status">In development</span>
+        </div>
+
+        <div class="icon">▦</div>
+        <h3>DVB-C Broadcast</h3>
+        <p>A professional digital cable television broadcasting application for QAM modulation, UDP input and PID remapping.</p>
+        <div class="tags">
+          <span>DVB-C</span>
+          <span>QAM</span>
+          <span>CATV</span>
+        </div>
+      </article>
 
         <article class="card">
           <div class="cardtop">
@@ -743,6 +748,9 @@ footer{
 
 <script>
 const galleries = {
+    dvbc: [
+    "assets/astra/q1.jpg"
+  ],
   astra: [
     "assets/astra/a1.jpg",
     "assets/astra/a2.jpg",
